@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#10151b">
+<title>WickedSMP | Player's Field Guide</title>
+<style>
+:root{--bg:#10151b;--panel:#18212a;--panel2:#202c37;--line:#344452;--text:#edf3f6;--muted:#a9b8c3;--gold:#e5b85c;--mint:#83d6bd;--red:#dc816d;--blue:#82b8e8}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 50% -20%,#344655 0,#10151b 55%);color:var(--text);font:16px/1.65 system-ui,-apple-system,Segoe UI,sans-serif}
+a{color:var(--gold);text-decoration:none}a:hover{text-decoration:underline}.wrap{max-width:1160px;margin:auto;padding:0 22px}
+header{position:sticky;top:0;z-index:10;background:#10151beF;border-bottom:1px solid #344452;backdrop-filter:blur(12px)}
+.nav{height:68px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-weight:900;letter-spacing:2px;color:var(--gold);font-size:18px}.brand span{color:#fff}.navlinks{display:flex;gap:20px;font-size:14px;color:var(--muted)}
+.hero{padding:78px 0 56px;text-align:center}.eyebrow{text-transform:uppercase;letter-spacing:3px;color:var(--mint);font-size:12px;font-weight:800}
+h1{font-size:clamp(42px,8vw,76px);line-height:1.02;margin:18px auto;max-width:900px;letter-spacing:-2px}
+.hero p{max-width:720px;margin:0 auto;color:var(--muted);font-size:18px}
+.stats{display:flex;justify-content:center;gap:12px;flex-wrap:wrap;margin:30px 0}.stat{border:1px solid var(--line);background:#18212acc;border-radius:12px;padding:10px 18px;color:var(--muted);font-size:13px}.stat b{color:var(--gold);font-size:18px;display:block}
+.actions{display:flex;justify-content:center;gap:12px;flex-wrap:wrap}.btn{display:inline-block;padding:12px 18px;border-radius:9px;background:var(--gold);color:#15191d;font-weight:800}.btn.secondary{background:transparent;border:1px solid var(--line);color:var(--text)}
+section{padding:38px 0}.section-head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:20px}.section-head h2{font-size:30px;margin:0}.section-head p{margin:4px 0 0;color:var(--muted)}
+.pill{font-size:11px;text-transform:uppercase;letter-spacing:1px;border:1px solid var(--line);border-radius:30px;padding:5px 9px;color:var(--mint);white-space:nowrap}
+.searchrow{display:flex;gap:12px;flex-wrap:wrap;margin:20px 0}.searchrow input{flex:1;min-width:220px;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:13px 15px;color:var(--text);font:inherit;outline:none}.filters{display:flex;gap:8px;flex-wrap:wrap}.filter{border:1px solid var(--line);background:var(--panel);color:var(--muted);border-radius:30px;padding:9px 13px;cursor:pointer}.filter.active{background:var(--gold);color:#161a1d;border-color:var(--gold);font-weight:800}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.card{background:linear-gradient(145deg,#202c37,#172029);border:1px solid var(--line);border-radius:14px;padding:20px;transition:.2s}.card:hover{transform:translateY(-2px);border-color:#718596}.cardtop{display:flex;justify-content:space-between;gap:10px;align-items:start}.card h3{margin:0;font-size:20px}.kind{font-size:11px;color:var(--mint);text-transform:uppercase;letter-spacing:1px}.version{font-size:11px;color:var(--muted);border:1px solid var(--line);padding:4px 7px;border-radius:6px;white-space:nowrap}.card p{color:var(--muted);margin:10px 0}.card ul{margin:10px 0;padding-left:20px;color:#d9e2e8}.card li{margin:5px 0}.details{margin-top:14px;border-top:1px solid var(--line);padding-top:12px}.details summary{cursor:pointer;color:var(--gold);font-weight:700}.details p{font-size:14px}.links{font-size:13px;margin-top:10px}
+.callout{background:#1b2b31;border:1px solid #41665e;border-left:4px solid var(--mint);border-radius:12px;padding:18px 20px;color:#dcebe6}.callout strong{color:var(--mint)}
+.columns{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.mini{padding:18px;background:var(--panel);border:1px solid var(--line);border-radius:12px}.mini h3{margin:0 0 6px;color:var(--gold)}.mini p{margin:0;color:var(--muted);font-size:14px}
+.command{background:#0b1015;border:1px solid #344452;border-radius:8px;padding:10px 13px;font-family:ui-monospace,monospace;color:#bfe7d9;display:block;overflow:auto;margin:8px 0}
+table{width:100%;border-collapse:collapse;background:var(--panel);border-radius:12px;overflow:hidden}th,td{text-align:left;padding:12px;border-bottom:1px solid var(--line);vertical-align:top}th{color:var(--gold);font-size:13px}td{color:#d8e1e7;font-size:14px}
+footer{margin-top:50px;border-top:1px solid var(--line);padding:35px 0 50px;color:var(--muted);font-size:13px}
+.notice{font-size:13px;color:var(--muted)}.empty{display:none;padding:25px;text-align:center;color:var(--muted);border:1px dashed var(--line);border-radius:12px}
+@media(max-width:720px){.navlinks{display:none}.grid,.columns{grid-template-columns:1fr}.hero{padding-top:55px}.section-head{display:block}.section-head .pill{display:inline-block;margin-top:10px}th,td{padding:9px;font-size:12px}}
+</style>
+</head>
+<body>
+<header><div class="wrap nav"><a class="brand" href="#">WICKED<span>SMP</span></a><nav class="navlinks"><a href="#features">Features</a><a href="#world">Worlds</a><a href="#combat">Combat</a><a href="#commands">Commands</a><a href="#crossplay">Crossplay</a></nav><a class="btn secondary" href="#catalogue">Explore guide ↓</a></div></header>
+<main>
+<div class="wrap">
+<section class="hero">
+<div class="eyebrow">The unofficial adventurer's handbook</div>
+<h1>Your world.<br><span style="color:var(--gold)">More dangerous.</span><br>More to discover.</h1>
+<p>Welcome to WickedSMP. This guide explains the server's installed plugins and datapacks: what they add, how they change survival, and which tools players can use.</p>
+<div class="stats"><div class="stat"><b>14</b>Installed add-ons</div><div class="stat"><b>5</b>Gameplay systems</div><div class="stat"><b>3</b>Dimensions transformed</div></div>
+<div class="actions"><a class="btn" href="#catalogue">Browse all add-ons</a><a class="btn secondary" href="#quickstart">New player quick start</a></div>
+</section>
+
+<section id="features">
+<div class="section-head"><div><h2>What kind of SMP is this?</h2><p>Five systems shape the experience.</p></div><span class="pill">Server overview</span></div>
+<div class="columns">
+<div class="mini"><h3>⚔ RPG progression</h3><p>Improve skills through normal activities, grow stronger, and experiment with a much larger enchantment pool.</p></div>
+<div class="mini"><h3>🧭 Exploration</h3><p>Discover redesigned Overworld terrain, a reworked Nether, a stranger End, and structures scattered through the world.</p></div>
+<div class="mini"><h3>☠ Dangerous encounters</h3><p>Mob levels and rare elite enemies can turn an ordinary trip into a serious fight.</p></div>
+<div class="mini"><h3>🏡 Survival utilities</h3><p>Homes, warps, teleport requests and other convenience commands make multiplayer life easier.</p></div>
+<div class="mini"><h3>🌐 Cross-platform</h3><p>Geyser and Floodgate provide the bridge that can let Bedrock players join a Java server.</p></div>
+<div class="mini"><h3>🛠 Server building tools</h3><p>WorldEdit and permission controls help the staff manage and build the server world.</p></div>
+</div>
+</section>
+
+<section id="catalogue">
+<div class="section-head"><div><h2>The add-on catalogue</h2><p>Search by name or filter by the kind of feature you're looking for.</p></div><span class="pill">14 entries</span></div>
+<div class="searchrow"><input id="search" type="search" placeholder="Search plugins, features, commands…"><div class="filters" id="filters"><button class="filter active" data-filter="all">All</button><button class="filter" data-filter="rpg">RPG</button><button class="filter" data-filter="world">World</button><button class="filter" data-filter="combat">Combat</button><button class="filter" data-filter="utility">Utilities</button><button class="filter" data-filter="crossplay">Crossplay</button><button class="filter" data-filter="staff">Staff tools</button></div></div>
+<div class="grid" id="cards">
+
+<article class="card" data-cat="rpg" data-search="auraskills skills xp stats abilities mana power level rewards leaderboard">
+<div class="cardtop"><div><div class="kind">RPG progression</div><h3>AuraSkills</h3></div><span class="version">2.4.0</span></div>
+<p>Turns everyday Minecraft activities into character progression. Mining, farming, fighting and other configured actions can award skill XP.</p>
+<ul><li><b>Skills:</b> separate progression paths for different activities.</li><li><b>Stats:</b> level-ups can improve player attributes.</li><li><b>Abilities:</b> passive bonuses and active mana abilities add new ways to play.</li><li><b>Rewards:</b> configured level-up rewards, menus and leaderboards.</li></ul>
+<div class="details"><details><summary>How players use it</summary><p>Open the skills menu with:</p><code class="command">/skills</code><p>Check the menu for your skill levels, XP progress, stats and available abilities. Exact skill names, XP sources, rewards and balance depend on the server configuration.</p></details></div>
+<div class="links"><a href="https://modrinth.com/plugin/auraskills" target="_blank" rel="noopener">Official project details ↗</a></div>
+</article>
+
+<article class="card" data-cat="world" data-search="betterstructures dungeons structures loot overworld nether end worldedit">
+<div class="cardtop"><div><div class="kind">Exploration & structures</div><h3>BetterStructures</h3></div><span class="version">2.2.17</span></div>
+<p>Adds hand-built points of interest to explore instead of leaving the world as endless stretches of ordinary terrain.</p>
+<ul><li>Structures can appear on the surface, underground, in the sky and on water.</li><li>Content can be placed in the Overworld, Nether and End.</li><li>Structures may contain loot, mobs and dungeon-style rooms.</li><li>Some optional packs add special shrines or other themed encounters.</li></ul>
+<div class="details"><details><summary>What to expect</summary><p>Exploration is the main feature. You may stumble across a ruin, dungeon or other build while travelling. The exact structures and loot depend on which BetterStructures content packs the server administrator installed. New structures generally appear in newly generated chunks, not chunks that were already explored.</p><p>WorldEdit is listed by the project as a required companion for structure placement.</p></details></div>
+<div class="links"><a href="https://modrinth.com/plugin/betterstructures" target="_blank" rel="noopener">Official project details ↗</a></div>
+</article>
+
+<article class="card" data-cat="utility" data-search="essentialsx home sethome warp spawn tpa teleport message kit economy moderation">
+<div class="cardtop"><div><div class="kind">Survival utilities</div><h3>EssentialsX</h3></div><span class="version">Installed</span></div>
+<p>The server's everyday convenience toolkit. It provides common commands for travel, communication and basic server management.</p>
+<ul><li>Set personal homes and return to them.</li><li>Use server warps and spawn locations.</li><li>Send private messages and teleport requests.</li><li>Depending on enabled modules and permissions: kits, nicknames, economy and moderation tools.</li></ul>
+<div class="details"><details><summary>Useful player commands</summary><code class="command">/sethome</code><code class="command">/home</code><code class="command">/spawn</code><code class="command">/warp</code><code class="command">/tpa PlayerName</code><code class="command">/tpaccept</code><code class="command">/msg PlayerName message</code><p>Some commands may be restricted, renamed or disabled by the server staff. The available commands depend on the installed EssentialsX modules and your permissions.</p></details></div>
+<div class="links"><a href="https://github.com/EssentialsX/Wiki" target="_blank" rel="noopener">EssentialsX wiki ↗</a></div>
+</article>
+
+<article class="card" data-cat="rpg" data-search="excellentenchants enchantments 80 anvil grindstone enchanted books curses charges">
+<div class="cardtop"><div><div class="kind">Equipment & enchantments</div><h3>ExcellentEnchants</h3></div><span class="version">5.4.3</span></div>
+<p>Expands the enchantment system with 80+ vanilla-style custom enchantments. Gear can have more specialized effects than the standard vanilla set.</p>
+<ul><li>Custom enchantments can be obtained through configured enchanting, trades, loot and fishing.</li><li>Custom books work with anvils and grindstones.</li><li>Some enchantments introduce charges, extra curses, particles or sounds.</li><li>Enchantment levels, conflicts and availability can be customized.</li></ul>
+<div class="details"><details><summary>How to learn an enchantment</summary><p>Read the item's tooltip and look for the enchantment description. The plugin includes a configurable enchantment browser GUI. The exact command or menu access can vary with its configuration. Do not assume every one of the 80+ enchantments is enabled on WickedSMP.</p></details></div>
+<div class="links"><a href="https://nightexpressdev.com/excellentenchants/" target="_blank" rel="noopener">Official wiki ↗</a></div>
+</article>
+
+<article class="card" data-cat="crossplay" data-search="floodgate bedrock account authentication java crossplay skins linking">
+<div class="cardtop"><div><div class="kind">Cross-platform access</div><h3>Floodgate</h3></div><span class="version">2.2.5</span></div>
+<p>Works alongside Geyser so Bedrock Edition players can authenticate to a Java server using their Bedrock account, without needing a separate Java Edition account.</p>
+<ul><li>Supports Bedrock account authentication through the Geyser bridge.</li><li>Can provide Bedrock skin support and account-linking features.</li><li>Helps identify Bedrock players separately from Java players.</li></ul>
+<div class="details"><details><summary>Important distinction</summary><p>Floodgate does not replace Geyser. It is the authentication companion. Server owners must keep its configuration and key secure. Players should join using the server's Bedrock address and port supplied by staff.</p></details></div>
+<div class="links"><a href="https://geysermc.org/wiki/floodgate/" target="_blank" rel="noopener">Floodgate documentation ↗</a></div>
+</article>
+
+<article class="card" data-cat="crossplay" data-search="geysermc geyser bedrock java edition crossplay phone console windows">
+<div class="cardtop"><div><div class="kind">Cross-platform access</div><h3>GeyserMC</h3></div><span class="version">2.12.2</span></div>
+<p>Acts as a translator between Bedrock Edition clients and a Java Edition server. It is the bridge that makes crossplay possible.</p>
+<ul><li>Allows supported Bedrock clients to connect to Java servers.</li><li>Can bring together players on supported phones, Windows Bedrock and consoles.</li><li>Translates gameplay/network communication between the two editions.</li></ul>
+<div class="details"><details><summary>What players should know</summary><p>Java and Bedrock are not identical games, so some controls, interfaces and mechanics may feel different. Console players may need an additional method to add a custom server. Ask staff for the correct Bedrock IP and port; do not assume the Java connection port is the Bedrock port.</p></details></div>
+<div class="links"><a href="https://geysermc.org/wiki/geyser/" target="_blank" rel="noopener">Geyser wiki ↗</a></div>
+</article>
+
+<article class="card" data-cat="world" data-search="incendium nether datapack biomes structures mobs items advancements fortress">
+<div class="cardtop"><div><div class="kind">Nether overhaul</div><h3>Incendium</h3></div><span class="version">5.5.4+26.3</span></div>
+<p>Reworks the Nether into a much larger exploration experience, with new terrain and dangerous places to investigate.</p>
+<ul><li>New Nether biomes and changes to existing Nether regions.</li><li>New structures, custom mobs, items and advancements.</li><li>Jagged terrain, twisting caves and more vertical variety.</li><li>Structures can hide valuable loot and tougher encounters.</li></ul>
+<div class="details"><details><summary>Exploration advice</summary><p>Bring proper equipment, food, blocks and a way to escape. Treat unfamiliar structures as dangerous until you understand their layout. Incendium is designed to work server-side, so players generally do not need to install the datapack on their own client.</p></details></div>
+<div class="links"><a href="https://www.stardustlabs.net/datapacks" target="_blank" rel="noopener">Stardust Labs datapacks ↗</a> · <a href="https://stardust-labs-mc.github.io/incendium-wiki/" target="_blank" rel="noopener">Incendium guide ↗</a></div>
+</article>
+
+<article class="card" data-cat="combat" data-search="infernal mobs elite boss mobs random powers abilities loot">
+<div class="cardtop"><div><div class="kind">Elite enemies</div><h3>Infernal Mobs</h3></div><span class="version">Installed</span></div>
+<p>Some ordinary mobs can become rare infernal mini-bosses. They gain randomly selected powers and can drop special enchanted loot.</p>
+<ul><li>Infernal enemies are marked with a distinctive name.</li><li>They can receive multiple random abilities.</li><li>Abilities can change how they attack, move or survive.</li><li>Defeating them can reward players with random enchanted loot.</li></ul>
+<div class="details"><details><summary>Combat advice</summary><p>Do not assume a familiar mob is harmless. Watch for unusual effects and behaviour, create space, and avoid fighting an empowered enemy while already surrounded. The exact spawn rate, ability pool and loot table are controlled by server configuration.</p></details></div>
+<div class="links"><a href="https://www.spigotmc.org/resources/infernal-mobs.2156/" target="_blank" rel="noopener">Infernal Mobs project ↗</a></div>
+</article>
+
+<article class="card" data-cat="combat" data-search="levelledmobs levels mob health damage difficulty scaling distance y coordinate random drops">
+<div class="cardtop"><div><div class="kind">Dynamic difficulty</div><h3>LevelledMobs</h3></div><span class="version">4.5.3.2-b159</span></div>
+<p>Gives mobs levels and can scale their attributes to make the world feel more like an RPG survival adventure.</p>
+<ul><li>Mob levels can be determined using distance from spawn, height, random strategies or player-related variables.</li><li>Rules can adjust health, attack damage, movement, ranged damage, XP and drops.</li><li>Visible nametags can show mob level and health information.</li><li>Custom rules can create different difficulty behaviour for different worlds or situations.</li></ul>
+<div class="details"><details><summary>How the levels work</summary><p>The plugin supports several levelling strategies, but the server's rules.yml decides which ones are active. The installed list does not reveal WickedSMP's exact maximum level, scaling values or whether far-away areas are always harder. Treat a high-level mob as a warning and prepare accordingly.</p></details></div>
+<div class="links"><a href="https://modrinth.com/plugin/levelledmobs" target="_blank" rel="noopener">Project page ↗</a> · <a href="https://github.com/ArcanePlugins/LevelledMobs" target="_blank" rel="noopener">Documentation & source ↗</a></div>
+</article>
+
+<article class="card" data-cat="utility" data-search="luckperms permissions ranks groups staff player access commands">
+<div class="cardtop"><div><div class="kind">Permissions & ranks</div><h3>LuckPerms</h3></div><span class="version">5.5.96</span></div>
+<p>Controls who is allowed to do what on the server. It manages permission groups, ranks and inheritance.</p>
+<ul><li>Players can be assigned to groups such as member, helper, moderator or admin.</li><li>Groups can inherit permissions from other groups.</li><li>Permissions can control access to commands and plugin features.</li><li>Staff can manage permissions through commands or the web editor.</li></ul>
+<div class="details"><details><summary>Does this add player powers?</summary><p>Not by itself. LuckPerms is an access-control system. A rank only grants the permissions staff assign to it. It does not automatically give a player extra homes, kits or commands unless those permissions are configured.</p><p>Its management commands are intended for authorized staff, not ordinary players.</p></details></div>
+<div class="links"><a href="https://luckperms.net/wiki/Home" target="_blank" rel="noopener">Official LuckPerms wiki ↗</a></div>
+</article>
+
+<article class="card" data-cat="utility" data-search="nightcore library dependency nightexpress excellentenchants">
+<div class="cardtop"><div><div class="kind">Background dependency</div><h3>NightCore</h3></div><span class="version">2.17.1</span></div>
+<p>A shared library used by plugins from the NightExpress developer. It supplies common systems so those plugins do not each need to build the same utilities.</p>
+<ul><li>Provides shared command, configuration and data utilities.</li><li>Includes database and integration helpers.</li><li>Supports other NightExpress plugins, including ExcellentEnchants.</li></ul>
+<div class="details"><details><summary>What does it mean for players?</summary><p>NightCore is not a new gameplay feature you need to activate. It works in the background. Its presence is important because ExcellentEnchants lists it as a required dependency.</p></details></div>
+<div class="links"><a href="https://nightexpressdev.com/nightcore/" target="_blank" rel="noopener">Official NightCore docs ↗</a></div>
+</article>
+
+<article class="card" data-cat="world" data-search="nullscape end dimension islands terrain floating valleys peaks datapack">
+<div class="cardtop"><div><div class="kind">End overhaul</div><h3>Nullscape</h3></div><span class="version">2.0.1+26.3</span></div>
+<p>Transforms the End's terrain while keeping its strange, empty atmosphere. The dimension becomes far more varied and vertical.</p>
+<ul><li>Shattered islands, floating valleys and unusual alien landscapes.</li><li>Different large-scale terrain formations across distant regions.</li><li>Raises the End's world-generation height to 384 blocks.</li><li>Designed to preserve the End's bleak, isolated identity.</li></ul>
+<div class="details"><details><summary>Exploration advice</summary><p>Take extra building blocks and be careful around cliffs and void gaps. The End's new vertical terrain can make travel and returning to safety more complicated. World-generation datapacks should not be casually removed from an established save.</p></details></div>
+<div class="links"><a href="https://www.stardustlabs.net/nullscape" target="_blank" rel="noopener">Official Nullscape page ↗</a></div>
+</article>
+
+<article class="card" data-cat="world" data-search="terralith overworld biomes terrain mountains canyons caves world generation">
+<div class="cardtop"><div><div class="kind">Overworld overhaul</div><h3>Terralith</h3></div><span class="version">2.5.6+26.3</span></div>
+<p>Reimagines Overworld generation with a huge variety of landscapes while keeping the familiar vanilla-block look.</p>
+<ul><li>95+ documented new biomes and improvements to vanilla biomes.</li><li>More dramatic mountains, valleys, cliffs, canyons and unusual landforms.</li><li>New terrain makes exploration and choosing a base location more interesting.</li><li>Uses familiar Minecraft blocks rather than requiring a custom block set.</li></ul>
+<div class="details"><details><summary>Important world-generation note</summary><p>Terralith affects newly generated chunks. Areas explored before it was installed may retain their old terrain, which can create a visible transition between old and new generation. Avoid deleting or replacing world-generation datapacks without a full backup and a plan for the save.</p></details></div>
+<div class="links"><a href="https://www.terralith.org/" target="_blank" rel="noopener">Official Terralith page ↗</a></div>
+</article>
+
+<article class="card" data-cat="staff" data-search="worldedit build edit copy paste schematic brush terrain staff admin">
+<div class="cardtop"><div><div class="kind">World editing</div><h3>WorldEdit</h3></div><span class="version">7.4.6</span></div>
+<p>A powerful map-editing toolkit that lets authorized builders edit large areas quickly instead of placing every block by hand.</p>
+<ul><li>Select regions and fill, replace or remove blocks.</li><li>Create shapes such as spheres and cylinders.</li><li>Copy, paste, save and load builds using schematics.</li><li>Use brushes and tools to terraform terrain.</li></ul>
+<div class="details"><details><summary>Player access</summary><p>This is primarily a staff/build-team tool. Ordinary survival players should not expect access to WorldEdit commands. Permissions are controlled by LuckPerms or the server's permission setup.</p><p>WorldEdit can make huge changes quickly, so staff should use selections carefully and keep backups.</p></details></div>
+<div class="links"><a href="https://worldedit.enginehub.org/en/latest/" target="_blank" rel="noopener">Official documentation ↗</a></div>
+</article>
+</div>
+<div class="empty" id="empty">No matching add-ons. Try another search.</div>
+</section>
+
+<section id="world">
+<div class="section-head"><div><h2>Three dimensions, three adventures</h2><p>Each dimension has its own identity and exploration risks.</p></div><span class="pill">World generation</span></div>
+<div class="columns">
+<div class="mini"><h3>🌲 The Overworld</h3><p><b>Terralith + BetterStructures</b><br>Explore dramatic biomes, strange terrain and hand-built locations. New chunks are where new generation features are most likely to appear.</p></div>
+<div class="mini"><h3>🔥 The Nether</h3><p><b>Incendium + BetterStructures</b><br>Expect altered landscapes, additional biomes, structures and dangerous encounters. Prepare before venturing into unfamiliar territory.</p></div>
+<div class="mini"><h3>🟣 The End</h3><p><b>Nullscape + BetterStructures</b><br>Explore vast, alien terrain with shattered islands and floating formations. Mind the void and plan your routes.</p></div>
+</div>
+</section>
+
+<section id="combat">
+<div class="section-head"><div><h2>Know your enemy</h2><p>Two plugins change the way hostile encounters can unfold.</p></div><span class="pill">Combat systems</span></div>
+<div class="callout"><strong>LevelledMobs vs Infernal Mobs</strong><br>LevelledMobs gives mobs levels and can scale their stats according to configured rules. Infernal Mobs can turn a mob into a rare elite enemy with random powers and special loot. These systems have different jobs, and a mob may be dangerous for more than one reason depending on the server setup.</div>
+</section>
+
+<section id="quickstart">
+<div class="section-head"><div><h2>New player quick start</h2><p>A few practical things to try when you first join.</p></div><span class="pill">Player checklist</span></div>
+<div class="columns">
+<div class="mini"><h3>01 · Check progression</h3><p>Try <code>/skills</code> to inspect your AuraSkills menu, if the command is available to your account.</p></div>
+<div class="mini"><h3>02 · Set a home</h3><p>Use <code>/sethome</code> somewhere safe, then <code>/home</code> to return, subject to server permissions.</p></div>
+<div class="mini"><h3>03 · Explore carefully</h3><p>Look for unfamiliar biomes and structures. Carry food, spare tools and a way to get home.</p></div>
+</div>
+</section>
+
+<section id="commands">
+<div class="section-head"><div><h2>Command pocket guide</h2><p>Common player commands provided by the installed utility systems.</p></div><span class="pill">May be permission-gated</span></div>
+<table><thead><tr><th>Command</th><th>What it usually does</th><th>System</th></tr></thead><tbody>
+<tr><td><code>/skills</code></td><td>Opens the skills menu.</td><td>AuraSkills</td></tr>
+<tr><td><code>/sethome</code></td><td>Saves your current location as a home.</td><td>EssentialsX</td></tr>
+<tr><td><code>/home</code></td><td>Teleports you to a saved home.</td><td>EssentialsX</td></tr>
+<tr><td><code>/spawn</code></td><td>Teleports you to the configured spawn.</td><td>EssentialsX</td></tr>
+<tr><td><code>/warp</code></td><td>Lists or travels to configured server warps.</td><td>EssentialsX</td></tr>
+<tr><td><code>/tpa PlayerName</code></td><td>Requests to teleport to another player.</td><td>EssentialsX</td></tr>
+<tr><td><code>/tpaccept</code></td><td>Accepts a pending teleport request.</td><td>EssentialsX</td></tr>
+<tr><td><code>/msg PlayerName message</code></td><td>Sends a private message.</td><td>EssentialsX</td></tr>
+</tbody></table>
+<p class="notice">Commands can be disabled, aliased or restricted by permissions. If one does not work, check with a server moderator rather than assuming the plugin is broken.</p>
+</section>
+
+<section id="crossplay">
+<div class="section-head"><div><h2>Java + Bedrock: how crossplay works</h2><p>Two add-ons cooperate to make this possible.</p></div><span class="pill">Geyser + Floodgate</span></div>
+<div class="columns">
+<div class="mini"><h3>Geyser = translator</h3><p>It translates communication so a Bedrock client can connect to a Java Edition server.</p></div>
+<div class="mini"><h3>Floodgate = authentication helper</h3><p>It allows Bedrock accounts to join through Geyser without requiring a separate Java Edition account, when configured for Floodgate authentication.</p></div>
+<div class="mini"><h3>What may differ</h3><p>Menus, controls and some mechanics can feel different between editions. Ask staff for the Bedrock server address and port.</p></div>
+</div>
+</section>
+
+<section>
+<div class="section-head"><div><h2>Important notes</h2><p>What this guide can and cannot confirm from the installed list.</p></div><span class="pill">Read before exploring</span></div>
+<div class="callout"><strong>Installed does not mean every feature is enabled.</strong><br>The Aternos screenshot confirms the listed add-ons and displayed versions, but it does not show their configuration files, enabled content packs, permission assignments, world-generation history or live server behaviour. Drop rates, skill rewards, mob scaling, enabled enchantments, available commands and player permissions may therefore differ from the default project descriptions.</div>
+<p class="notice">World-generation datapacks such as Terralith, Incendium and Nullscape affect generated chunks. Back up the world before changing or removing them. BetterStructures content packs also determine which structures can spawn.</p>
+</section>
+
+<section>
+<div class="section-head"><div><h2>Developer references</h2><p>Read the original documentation for the full technical details.</p></div><span class="pill">Primary sources</span></div>
+<div class="columns">
+<div class="mini"><h3>RPG & equipment</h3><p><a href="https://modrinth.com/plugin/auraskills" target="_blank">AuraSkills</a><br><a href="https://nightexpressdev.com/excellentenchants/" target="_blank">ExcellentEnchants</a><br><a href="https://nightexpressdev.com/nightcore/" target="_blank">NightCore</a></p></div>
+<div class="mini"><h3>World & exploration</h3><p><a href="https://modrinth.com/plugin/betterstructures" target="_blank">BetterStructures</a><br><a href="https://www.terralith.org/" target="_blank">Terralith</a><br><a href="https://www.stardustlabs.net/datapacks" target="_blank">Incendium</a><br><a href="https://www.stardustlabs.net/nullscape" target="_blank">Nullscape</a></p></div>
+<div class="mini"><h3>Combat & server tools</h3><p><a href="https://www.spigotmc.org/resources/infernal-mobs.2156/" target="_blank">Infernal Mobs</a><br><a href="https://modrinth.com/plugin/levelledmobs" target="_blank">LevelledMobs</a><br><a href="https://luckperms.net/wiki/Home" target="_blank">LuckPerms</a><br><a href="https://github.com/EssentialsX/Wiki" target="_blank">EssentialsX</a><br><a href="https://worldedit.enginehub.org/en/latest/" target="_blank">WorldEdit</a><br><a href="https://geysermc.org/wiki/" target="_blank">Geyser / Floodgate</a></p></div>
+</div>
+</section>
+</div>
+</main>
+<footer><div class="wrap"><div style="color:var(--gold);font-weight:900;letter-spacing:2px">WICKEDSMP</div><p>Unofficial player guide · Built from the installed add-on list shown by the server owner.</p><p>Server settings may change. The in-game configuration and staff announcements take priority over this guide.</p></div></footer>
+<script>
+const search=document.getElementById('search'), cards=[...document.querySelectorAll('.card')], buttons=[...document.querySelectorAll('.filter')], empty=document.getElementById('empty');let active='all';
+function apply(){let q=search.value.toLowerCase().trim(),shown=0;cards.forEach(c=>{let ok=(active==='all'||c.dataset.cat===active)&&(!q||c.innerText.toLowerCase().includes(q)||c.dataset.search.includes(q));c.style.display=ok?'block':'none';if(ok)shown++});empty.style.display=shown?'none':'block'}
+search.addEventListener('input',apply);buttons.forEach(b=>b.addEventListener('click',()=>{buttons.forEach(x=>x.classList.remove('active'));b.classList.add('active');active=b.dataset.filter;apply()}));
+</script>
+</body></html>
